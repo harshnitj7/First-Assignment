@@ -1,0 +1,83 @@
+# Frontend Conventions
+
+This project uses React, TypeScript, and Tailwind CSS. Prefer clean, modular, maintainable code.
+
+## General Principles
+
+- Write small, focused modules with a single responsibility
+- Prefer composition over large monolithic components
+- Keep files short and readable; extract logic when a file grows beyond ~150 lines
+- Match existing project patterns before introducing new abstractions
+- Avoid premature optimization and unnecessary complexity
+
+## React
+
+- Use functional components only
+- Use named exports for components (avoid default exports unless required by the framework)
+- Colocate component-specific logic, types, and styles when practical
+- Extract reusable UI into shared components under `components/`
+- Extract reusable stateful logic into custom hooks under `hooks/`
+- Keep components mostly presentational; move business logic into hooks or utilities
+- Use explicit, descriptive prop names; define props with TypeScript interfaces or types
+- Avoid inline anonymous functions in JSX when they cause unnecessary re-renders
+- Prefer early returns for loading, empty, and error states
+
+## TypeScript
+
+- Use strict typing; avoid `any`
+- Prefer `interface` for component props and `type` for unions/intersections
+- Type function parameters and return values explicitly for exported APIs
+- Use `const` assertions and discriminated unions where they improve clarity
+- Prefer optional chaining and nullish coalescing over defensive nesting
+- Do not suppress TypeScript errors with `@ts-ignore` unless absolutely necessary
+
+## Tailwind CSS
+
+- Use Tailwind utility classes for styling; avoid custom CSS unless necessary
+- Keep class lists readable: group related utilities (layout, spacing, typography, color)
+- Extract repeated class combinations into reusable components, not long duplicated strings
+- Use responsive and state variants (`sm:`, `md:`, `hover:`, `focus:`) consistently
+- Prefer semantic HTML elements over div-only layouts
+- Ensure accessible focus states and sufficient color contrast
+
+## File & Folder Structure
+
+- `components/` — reusable UI components
+- `hooks/` — custom React hooks
+- `lib/` or `utils/` — pure helper functions
+- `types/` — shared TypeScript types
+- Name files in kebab-case: `user-profile-card.tsx`
+- Name components in PascalCase: `UserProfileCard`
+
+## Component Example
+
+```tsx
+interface UserProfileCardProps {
+  name: string;
+  email: string;
+  onEdit: () => void;
+}
+
+export function UserProfileCard({ name, email, onEdit }: UserProfileCardProps) {
+  return (
+    <article className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+      <h2 className="text-lg font-semibold text-gray-900">{name}</h2>
+      <p className="text-sm text-gray-600">{email}</p>
+      <button
+        type="button"
+        onClick={onEdit}
+        className="mt-3 rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        Edit Profile
+      </button>
+    </article>
+  );
+}
+```
+
+## Code Quality
+
+- Prefer clarity over cleverness
+- Remove unused imports, variables, and dead code
+- Add comments only for non-obvious business logic
+- Keep diffs minimal and scoped to the task at hand
